@@ -4,6 +4,8 @@ A full stack event booking application built with Express, EJS, and SQLite. It s
 
 ## Setup
 
+Requires Node.js 16 or newer and npm 8 or newer.
+
 Install dependencies:
 
 ```bash
@@ -19,7 +21,14 @@ npm run build-db
 Start the application:
 
 ```bash
-npm run start
+npm start
+```
+
+The `build-db` step creates the local SQLite database from `db_schema.sql`. To remove the generated database and rebuild it, use:
+
+```bash
+npm run clean-db
+npm run build-db
 ```
 
 Open the site at:
