@@ -56,3 +56,9 @@ http://localhost:3000
 - Node.js and Express
 - EJS templates
 - SQLite
+
+## Engineering notes
+
+- Routes are separated by responsibility for attendee, organiser, and user workflows, keeping request handling out of the EJS templates.
+- The SQLite schema uses related tables for users, events, and bookings so organiser totals and attendee confirmations can be derived from stored records.
+- The application deliberately rebuilds its local database from `db_schema.sql`, making the demo state reproducible for reviewers.
