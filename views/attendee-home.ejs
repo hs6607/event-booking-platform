@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/main.css">
+    <title>Attendee Home Page</title>
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <div>
+                <h1>Attendee Home Page</h1>
+                <h2><%= settings.site_name %></h2>
+                <p><%= settings.site_description %></p>
+            </div>
+            <a class="button button-secondary" href="/">Main Home Page</a>
+        </header>
+
+        <section>
+            <h2>Published Events</h2>
+            <form class="search-panel" action="/attendee" method="get">
+                <label for="search">Search events</label>
+                <div class="search-row">
+                    <input id="search" name="search" type="search" value="<%= searchTerm %>" placeholder="Search by title or description">
+                    <button class="button" type="submit">Search</button>
+                    <% if (searchTerm) { %>
+                        <a class="button button-secondary" href="/attendee">Clear</a>
+                    <% } %>
+                </div>
+            </form>
+            <% if (events.length === 0) { %>
+                <p class="empty">No published events match your search.</p>
+            <% } else { %>
+                <div class="event-list">
+                    <% events.forEach(function (event) { %>
+                        <a class="event-card event-link" href="/attendee/events/<%= event.event_id %>">
+                            <h3><%= event.title %></h3>
+                            <p><strong>Date:</strong> <%= formatDateTime(event.event_date) %></p>
+                        </a>
+                    <% }); %>
+                </div>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

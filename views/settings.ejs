@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/main.css">
+    <title>Site Settings Page</title>
+</head>
+<body>
+    <main class="page page-narrow">
+        <h1>Site Settings Page</h1>
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+        <form class="form-panel" action="/organiser/settings" method="post">
+            <label for="site_name">Name</label>
+            <input id="site_name" name="site_name" type="text" value="<%= settings.site_name %>" required>
+
+            <label for="site_description">Description</label>
+            <textarea id="site_description" name="site_description" rows="5" required><%= settings.site_description %></textarea>
+
+            <button class="button" type="submit">Save Settings</button>
+        </form>
+        <a class="back-link" href="/organiser">Back to Organiser Home Page</a>
+    </main>
+</body>
+</html>

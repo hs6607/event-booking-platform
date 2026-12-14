@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/main.css">
+    <title>Organiser Edit Event Page</title>
+</head>
+<body>
+    <main class="page page-narrow">
+        <h1>Organiser Edit Event Page</h1>
+        <p><strong>Event creation date:</strong> <%= formatDateTime(event.created_at) %></p>
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form class="form-panel" action="/organiser/events/<%= event.event_id %>/edit" method="post">
+            <label for="title">Event title</label>
+            <input id="title" name="title" type="text" value="<%= event.title %>" required>
+
+            <label for="description">Event description</label>
+            <textarea id="description" name="description" rows="6" required><%= event.description %></textarea>
+
+            <label for="event_date">Event date</label>
+            <input id="event_date" name="event_date" type="datetime-local" value="<%= formatDateInput(event.event_date) %>" required>
+
+            <div class="form-grid">
+                <div>
+                    <label for="full_ticket_quantity">Full-price ticket number</label>
+                    <input id="full_ticket_quantity" name="full_ticket_quantity" type="number" min="0" step="1" value="<%= event.full_ticket_quantity %>" required>
+                </div>
+                <div>
+                    <label for="full_ticket_price">Full-price ticket price</label>
+                    <input id="full_ticket_price" name="full_ticket_price" type="number" min="0" step="0.01" value="<%= event.full_ticket_price %>" required>
+                </div>
+                <div>
+                    <label for="concession_ticket_quantity">Concession ticket number</label>
+                    <input id="concession_ticket_quantity" name="concession_ticket_quantity" type="number" min="0" step="1" value="<%= event.concession_ticket_quantity %>" required>
+                </div>
+                <div>
+                    <label for="concession_ticket_price">Concession ticket price</label>
+                    <input id="concession_ticket_price" name="concession_ticket_price" type="number" min="0" step="0.01" value="<%= event.concession_ticket_price %>" required>
+                </div>
+            </div>
+
+            <button class="button" type="submit">Submit Changes</button>
+        </form>
+        <a class="back-link" href="/organiser">Back to Organiser Home Page</a>
+    </main>
+</body>
+</html>

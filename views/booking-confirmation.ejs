@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/main.css">
+    <title>Booking Confirmation Page</title>
+</head>
+<body>
+    <main class="page page-narrow">
+        <h1>Booking Confirmation Page</h1>
+        <p class="success">Your booking has been saved.</p>
+
+        <article class="details">
+            <h2><%= booking.title %></h2>
+            <p><strong>Booking reference:</strong> <%= booking.booking_reference %></p>
+            <p><strong>Attendee:</strong> <%= booking.attendee_name %></p>
+            <p><strong>Event date:</strong> <%= formatDateTime(booking.event_date) %></p>
+            <p><strong>Booked at:</strong> <%= formatDateTime(booking.booked_at) %></p>
+            <p>
+                <strong>Tickets:</strong>
+                Full <%= booking.full_tickets %>,
+                Concession <%= booking.concession_tickets %>
+            </p>
+            <p>
+                <strong>Total paid:</strong>
+                &pound;<%= Number((booking.full_tickets * booking.full_ticket_price) + (booking.concession_tickets * booking.concession_ticket_price)).toFixed(2) %>
+            </p>
+        </article>
+
+        <a class="back-link" href="/attendee">Back to Attendee Home Page</a>
+    </main>
+</body>
+</html>

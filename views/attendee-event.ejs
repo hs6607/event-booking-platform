@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/main.css">
+    <title>Attendee Event Page</title>
+</head>
+<body>
+    <main class="page page-narrow">
+        <h1>Attendee Event Page</h1>
+        <% if (success) { %>
+            <p class="success">Your booking has been saved.</p>
+        <% } %>
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <article class="details">
+            <h2><%= event.title %></h2>
+            <p><strong>Date:</strong> <%= formatDateTime(event.event_date) %></p>
+            <p><%= event.description %></p>
+            <p>
+                <strong>Full-price tickets:</strong>
+                &pound;<%= Number(event.full_ticket_price).toFixed(2) %>,
+                <%= event.full_ticket_quantity - event.full_tickets_booked %> available
+            </p>
+            <p>
+                <strong>Concession tickets:</strong>
+                &pound;<%= Number(event.concession_ticket_price).toFixed(2) %>,
+                <%= event.concession_ticket_quantity - event.concession_tickets_booked %> available
+            </p>
+        </article>
+
+        <form class="form-panel" action="/attendee/events/<%= event.event_id %>/book" method="post">
+            <label for="attendee_name">Your name</label>
+            <input id="attendee_name" name="attendee_name" type="text" required>
+
+            <label for="full_tickets">Full-price tickets</label>
+            <input id="full_tickets" name="full_tickets" type="number" min="0" max="<%= event.full_ticket_quantity - event.full_tickets_booked %>" step="1" value="0" required>
+
+            <label for="concession_tickets">Concession tickets</label>
+            <input id="concession_tickets" name="concession_tickets" type="number" min="0" max="<%= event.concession_ticket_quantity - event.concession_tickets_booked %>" step="1" value="0" required>
+
+            <button class="button" type="submit">Book</button>
+        </form>
+        <a class="back-link" href="/attendee">Back to Attendee Home Page</a>
+    </main>
+</body>
+</html>

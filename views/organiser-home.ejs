@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/main.css">
+    <title>Organiser Home Page</title>
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <div>
+                <h1>Organiser Home Page</h1>
+                <h2><%= settings.site_name %></h2>
+                <p><%= settings.site_description %></p>
+            </div>
+            <nav class="actions" aria-label="Organiser actions">
+                <a class="button button-secondary" href="/organiser/bookings">Manage Bookings</a>
+                <a class="button button-secondary" href="/organiser/settings">Site Settings</a>
+                <form action="/organiser/events/create" method="post">
+                    <button class="button" type="submit">Create New Event</button>
+                </form>
+            </nav>
+        </header>
+
+        <section>
+            <h2>Published Events</h2>
+            <% if (publishedEvents.length === 0) { %>
+                <p class="empty">No published events yet.</p>
+            <% } else { %>
+                <div class="event-list">
+                    <% publishedEvents.forEach(function (event) { %>
+                        <article class="event-card">
+                            <div>
+                                <h3><%= event.title %></h3>
+                                <p><strong>Date:</strong> <%= formatDateTime(event.event_date) %></p>
+                                <p><strong>Created:</strong> <%= formatDateTime(event.created_at) %></p>
+                                <p><strong>Published:</strong> <%= formatDateTime(event.published_at) %></p>
+                                <p>
+                                    <strong>Tickets for sale:</strong>
+                                    Full <%= event.full_ticket_quantity %> at &pound;<%= Number(event.full_ticket_price).toFixed(2) %>,
+                                    Concession <%= event.concession_ticket_quantity %> at &pound;<%= Number(event.concession_ticket_price).toFixed(2) %>
+                                </p>
+                                <p>
+                                    <strong>Booked:</strong>
+                                    Full <%= event.full_tickets_booked %>,
+                                    Concession <%= event.concession_tickets_booked %>
+                                </p>
+                                <p><a href="/attendee/events/<%= event.event_id %>">Sharing link for attendees</a></p>
+                            </div>
+                            <div class="actions">
+                                <a class="button button-secondary" href="/organiser/events/<%= event.event_id %>/edit">Edit</a>
+                                <form action="/organiser/events/<%= event.event_id %>/delete" method="post">
+                                    <button class="button button-danger" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </article>
+                    <% }); %>
+                </div>
+            <% } %>
+        </section>
+
+        <section>
+            <h2>Draft Events</h2>
+            <% if (draftEvents.length === 0) { %>
+                <p class="empty">No draft events yet.</p>
+            <% } else { %>
+                <div class="event-list">
+                    <% draftEvents.forEach(function (event) { %>
+                        <article class="event-card">
+                            <div>
+                                <h3><%= event.title %></h3>
+                                <p><strong>Date:</strong> <%= formatDateTime(event.event_date) %></p>
+                                <p><strong>Created:</strong> <%= formatDateTime(event.created_at) %></p>
+                                <p><strong>Published:</strong> <%= event.published_at ? formatDateTime(event.published_at) : "Not published" %></p>
+                                <p>
+                                    <strong>Tickets for sale:</strong>
+                                    Full <%= event.full_ticket_quantity %> at &pound;<%= Number(event.full_ticket_price).toFixed(2) %>,
+                                    Concession <%= event.concession_ticket_quantity %> at &pound;<%= Number(event.concession_ticket_price).toFixed(2) %>
+                                </p>
+                            </div>
+                            <div class="actions">
+                                <a class="button button-secondary" href="/organiser/events/<%= event.event_id %>/edit">Edit</a>
+                                <form action="/organiser/events/<%= event.event_id %>/publish" method="post">
+                                    <button class="button" type="submit">Publish</button>
+                                </form>
+                                <form action="/organiser/events/<%= event.event_id %>/delete" method="post">
+                                    <button class="button button-danger" type="submit">Delete</button>
+                                </form>
+                            </div>
+                        </article>
+                    <% }); %>
+                </div>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>

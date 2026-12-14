@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="/main.css">
+    <title>Organiser Bookings Page</title>
+</head>
+<body>
+    <main class="page">
+        <header class="page-header">
+            <div>
+                <h1>Organiser Bookings Page</h1>
+                <p>Review attendee bookings, ticket totals, and booking revenue.</p>
+            </div>
+            <a class="button button-secondary" href="/organiser">Organiser Home Page</a>
+        </header>
+
+        <section class="summary-grid" aria-label="Booking summary">
+            <div class="summary-card">
+                <strong>Full tickets booked</strong>
+                <span><%= totals.full_tickets_booked %></span>
+            </div>
+            <div class="summary-card">
+                <strong>Concession tickets booked</strong>
+                <span><%= totals.concession_tickets_booked %></span>
+            </div>
+            <div class="summary-card">
+                <strong>Total revenue</strong>
+                <span>&pound;<%= Number(totals.total_revenue).toFixed(2) %></span>
+            </div>
+        </section>
+
+        <section>
+            <h2>Bookings</h2>
+            <% if (bookings.length === 0) { %>
+                <p class="empty">No bookings have been made yet.</p>
+            <% } else { %>
+                <div class="event-list">
+                    <% bookings.forEach(function (booking) { %>
+                        <article class="event-card">
+                            <div>
+                                <h3><%= booking.title %></h3>
+                                <p><strong>Reference:</strong> <%= booking.booking_reference %></p>
+                                <p><strong>Attendee:</strong> <%= booking.attendee_name %></p>
+                                <p><strong>Event date:</strong> <%= formatDateTime(booking.event_date) %></p>
+                                <p><strong>Booked at:</strong> <%= formatDateTime(booking.booked_at) %></p>
+                                <p>
+                                    <strong>Tickets:</strong>
+                                    Full <%= booking.full_tickets %>,
+                                    Concession <%= booking.concession_tickets %>
+                                </p>
+                                <p><strong>Total:</strong> &pound;<%= Number(booking.booking_total).toFixed(2) %></p>
+                            </div>
+                            <form action="/organiser/bookings/<%= booking.booking_id %>/cancel" method="post">
+                                <button class="button button-danger" type="submit">Cancel Booking</button>
+                            </form>
+                        </article>
+                    <% }); %>
+                </div>
+            <% } %>
+        </section>
+    </main>
+</body>
+</html>
